@@ -18,7 +18,7 @@ from __future__ import annotations
 import os
 
 os.environ.setdefault("NUMPY_MADVISE_HUGEPAGE", "0")
-os.environ.setdefault("TMPDIR", "/DATA1/vumna/climx/tmp")
+os.environ.setdefault("TMPDIR", os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/tmp")
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "4")
 
@@ -34,7 +34,7 @@ from pathlib import Path  # noqa: E402
 import numpy as np  # noqa: E402
 import xarray as xr  # noqa: E402
 
-ROOT = Path("/home/vumna/projects/myspace/competitions/climx")
+ROOT = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 import dfls_span as D  # noqa: E402
@@ -472,7 +472,7 @@ def job(scratch: Path, out_path: Path, nw: int):
     # Step 4: Validate
     print("STEP 4: Validating...", flush=True)
     subprocess.run([
-        "/home/vumna/anaconda3/envs/climx/bin/python", "-I",
+        sys.executable, "-I",
         str(SRC / "validate_sub.py"),
         str(out_path)
     ], check=True)

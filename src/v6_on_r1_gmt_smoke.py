@@ -1,6 +1,7 @@
 """Smoke test for CX-v6-on-r1-gmt (2-holdout stride-5, K=5, 2 target years)."""
+import os
 import sys
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src")
 
 import numpy as np
 import pandas as pd

@@ -1,6 +1,7 @@
 """Minimal smoke test for dfls_so2proj: verifies imports and core logic without heavy data loading."""
+import os
 import sys
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src")
 
 import numpy as np
 import time

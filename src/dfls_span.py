@@ -50,11 +50,11 @@ from index_lib import PREPEND_DAYS
 from taxis import FULL_DAYS, LAST_YEAR, analog_table, fit_axis
 import scoring as S
 
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/.cx/bt/20261126/a00121")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tsmooth_lib import smoother  # noqa: E402
 
-OUT = Path(os.environ.get("CLIMX_DFLS_OUT", "/DATA1/vumna/climx/dfls"))  # env: second host (Leo has no /DATA1)
-DER = Path(os.environ.get("CLIMX_DER", "/DATA1/vumna/climx/derived"))
+OUT = Path(os.environ.get("CLIMX_DFLS_OUT", os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls"))  # env: second host (a host without the default data root)
+DER = Path(os.environ.get("CLIMX_DER", os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived"))
 KT, KP, CLIP = 45, 135, (0.5, 2.0)
 SIG = 20.0
 LEVEL = os.environ.get("DFLS_LEVEL", "s20")

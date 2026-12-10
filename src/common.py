@@ -17,7 +17,7 @@ import xarray as xr
 
 WORK = Path(__file__).resolve().parents[1]
 CLIMX_REPO = WORK / "external" / "ClimX"
-DATA = WORK / "data"
+DATA = Path(os.environ.get("CLIMX_DATA", WORK / "data"))  # data root: hf/full challenge data and every derived array
 FULL = DATA / "hf" / "full"
 DERIVED = DATA / "derived"
 # xclim's numba-jitted fire index tries to cache beside the read-only conda

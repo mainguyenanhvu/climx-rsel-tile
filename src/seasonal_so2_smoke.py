@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PY = "/home/vumna/anaconda3/envs/climx/bin/python"
+PY = sys.executable
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / "out"
 

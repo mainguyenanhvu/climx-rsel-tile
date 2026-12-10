@@ -4,8 +4,8 @@ import pandas as pd
 import numpy as np
 
 def smoke():
-    dfls_path = '/DATA1/vumna/climx/dfls/climx_dfls20_r1.parquet'
-    v9_path = '/DATA1/vumna/climx/upstream_s9/submission_v9_up.parquet'
+    dfls_path = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/dfls/climx_dfls20_r1.parquet'
+    v9_path = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/upstream_s9/submission_v9_up.parquet'
 
     assert os.path.exists(dfls_path), f"Missing {dfls_path}"
     assert os.path.exists(v9_path), f"Missing {v9_path}"

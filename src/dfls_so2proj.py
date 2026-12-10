@@ -27,7 +27,7 @@ from common import FULL, INDEX_COLS, LIB, DAILY_VARS, PFX, SCEN_FILES, SCEN_YEAR
 import gmt_model as G
 import scoring as S
 
-OUT = Path("/DATA1/vumna/climx/dfls")
+OUT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls")
 
 # R1 parameters
 KT = 45

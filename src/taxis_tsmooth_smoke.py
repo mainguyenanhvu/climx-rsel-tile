@@ -1,6 +1,7 @@
 """Smoke test for taxis_tsmooth: 2 years of ssp126, 2 members each, verify code runs and smoothing changes fields."""
+import os
 import sys
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src")
 
 import numpy as np
 import time

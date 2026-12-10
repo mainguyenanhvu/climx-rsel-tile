@@ -7,6 +7,7 @@ All other indices unchanged from bracket_taxis.py (taxis daily-field regeneratio
 for temperature indices SU, TR, FD, ID, TXx, TNn, WSDI, CSDI and R1 pr columns).
 """
 from __future__ import annotations
+import os
 
 import json
 import sys
@@ -19,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src")
 import analog as A
 import bracket as B
 import gslfloor as GF
@@ -28,18 +29,18 @@ from common import INDEX_COLS
 from index_lib import PREPEND_DAYS
 import scoring as S
 
-OUT = Path("/home/vumna/projects/myspace/competitions/climx/out/bracket_gslfloor_v3")
+OUT = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/out/bracket_gslfloor_v3")
 H = 20
 Q = 0.05  # W1 floor, plan:259/276
-W1 = Path("/DATA1/vumna/climx/derived/gslfloor/pred_ssp245_gslfloor_k45.npy")
-R1 = Path("/home/vumna/projects/myspace/competitions/climx/submissions/climx_gslfloor_splitpr_k135.parquet")
+W1 = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/gslfloor/pred_ssp245_gslfloor_k45.npy")
+R1 = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/submissions/climx_gslfloor_splitpr_k135.parquet")
 PR = ["Rx5day", "CDD", "CWD", "R95p", "R10mm", "SDII"]
 G = INDEX_COLS.index("GSL")
 LAST_HIST = 2014
 T0 = time.time()
 
 # GM1 GSL for all 86 years (2015-2100, index 8 in INDEX_COLS)
-GMIX_GSL = Path("/DATA1/vumna/climx/derived/gmix/pred_ssp245_gmix.npy")
+GMIX_GSL = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/gmix/pred_ssp245_gmix.npy")
 
 
 def native(src: str, y: int) -> int:
@@ -172,7 +173,7 @@ def smoke(nw: int) -> None:
     selftest_quantile()
     
     # Load cached taxis prediction for ssp245 (base for bracket)
-    taxis_pred = np.load("/DATA1/vumna/climx/derived/taxis/pred_ssp245_taxis_k45.npy", mmap_mode="r")
+    taxis_pred = np.load(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/taxis/pred_ssp245_taxis_k45.npy", mmap_mode="r")
     # Load GM1 GSL
     gmix = np.load(GMIX_GSL, mmap_mode="r")
     

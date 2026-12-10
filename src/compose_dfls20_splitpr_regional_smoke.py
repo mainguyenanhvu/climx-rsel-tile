@@ -1,5 +1,6 @@
 """Smoke test for compose_dfls20_splitpr_regional: verify inputs exist, shapes, no NaN (lightweight)."""
 from __future__ import annotations
+import os
 
 import sys
 from pathlib import Path
@@ -11,8 +12,8 @@ TEMP_IDX = ["TXx", "TNn", "SU", "TR", "FD", "ID", "WSDI", "CSDI", "GSL"]
 PR_IDX = ["Rx5day", "CDD", "CWD", "R95p", "R10mm", "SDII"]
 ALL_IDX = TEMP_IDX + PR_IDX
 
-DFLS20_PATH = Path("/DATA1/vumna/climx/dfls/climx_dfls20_r1.parquet")
-SPLITPR_PATH = Path("/home/vumna/projects/myspace/competitions/climx/out/splitpr_regional/pred_ssp245_splitpr_regional_k135.npy")
+DFLS20_PATH = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls/climx_dfls20_r1.parquet")
+SPLITPR_PATH = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/out/splitpr_regional/pred_ssp245_splitpr_regional_k135.npy")
 
 def main() -> int:
     # Check inputs exist

@@ -10,7 +10,7 @@ import torch
 from scipy.linalg import pinvh
 
 # Use v6 environment
-ROOT = os.environ.get('CLIMX_ROOT', '/DATA1/vumna/climx/arsen_v5')
+ROOT = os.environ.get('CLIMX_ROOT', os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/arsen_v5')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Import v6 emu for base functionality

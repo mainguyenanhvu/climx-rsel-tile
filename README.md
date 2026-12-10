@@ -15,11 +15,26 @@ index maps are averaged with equal weight. Precipitation indices come from the D
 
 ## Reproduce
 
-    bash reproduce.sh <data_root>
+    git clone <this repository> && cd <it>
+    conda create -n climx --file env.lock.txt        # Python environment used for the graded run
+    bash reproduce.sh <data_root> [n_workers]
 
-Stages and the modules they run are listed in `reproduce.sh`. "Weights" of this method are the derived arrays it
-loads (template pools, quantile arrays, intermediate predictions); `WEIGHTS_MANIFEST.tsv` lists each with its size
-and BLAKE3 hash so a reproduction can be compared file by file.
+`<data_root>` holds the challenge data (`hf/full/*.nc` from the Hugging Face release and
+`kaggle/sample_submission.parquet`); every derived array is written under it (environment variable `CLIMX_DATA`).
+No path outside the repository and `<data_root>` is read. Stages, from the challenge data to the submission file:
 
-Not verified as of 2026-12-10: stages 1-3 have not been run end to end from a clean clone; stage 4 is the exact command
-that produced the graded file.
+| Stage | Module | Output |
+|---|---|---|
+| 0a-0e | `thresholds.py`, `forcing_summary.py`, `index_lib.py`, `taxis.py`, `gslfloor.py` | percentile thresholds, forcing summaries, index library, GSL floor quantile |
+| 1 | `dfls.py` | DFLS s20 annual shift (precipitation columns) |
+| 2 | `dfls_span.py` | annual shift on the span GMT trajectory |
+| 3 | `dfls_month.py` | DFLS-M monthly level |
+| 4 | `pipeline/dflsqm.py` | DFLSQ-M per-cell monthly quantile map |
+| 5 | `pipeline/job_script.py` | RSEL-TILE submission file |
+
+Each stage writes `<data_root>/.done/<stage>`; a re-run resumes at the first unfinished stage. Inference and
+training share one pipeline (the method has no gradient-trained weights); `WEIGHTS_MANIFEST.tsv` lists the derived
+arrays of the graded run with their sizes and hashes, so a reproduction can be compared file by file.
+
+Reproduction tolerance: the reproduced submission file matches the graded file when its SHA-256 is equal, or when
+every one of the 15 index columns differs by at most 1e-4 in absolute value (float32 rounding of a re-run).

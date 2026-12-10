@@ -6,6 +6,7 @@ Base prediction: R1 (climx_gslfloor_splitpr_k135.parquet).
 Correction applied only to temperature indices; pr indices kept from R1.
 """
 from __future__ import annotations
+import os
 
 import json
 import sys
@@ -32,7 +33,7 @@ SMOOTH = 21
 K = 45
 STRIDE = 5
 
-R1_PATH = Path("/home/vumna/projects/myspace/competitions/climx/submissions/climx_gslfloor_splitpr_k135.parquet")
+R1_PATH = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/submissions/climx_gslfloor_splitpr_k135.parquet")
 
 
 def load_lib(scen: str) -> dict:

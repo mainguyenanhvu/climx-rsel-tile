@@ -22,6 +22,7 @@ Usage:
   python fqdm.py smoke x
 """
 from __future__ import annotations
+import os
 
 import hashlib
 import json
@@ -39,7 +40,7 @@ from analog import TRAIN_SSPS, analog_plan, analog_predict, load_lib, smoothed_g
 from index_lib import _year_slice
 import scoring as S
 
-OUT = Path("/DATA1/vumna/climx/derived")
+OUT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived")
 FQ = OUT / "fqdm"
 QGRID = np.array([1.0] + list(range(5, 100, 5)) + [99.0, 100.0])  # 22 levels; 100 = max
 NQ = len(QGRID)

@@ -165,7 +165,7 @@ def run(target: str, nw: int, years_filter: list[int] | None = None):
 
     # Monthly climatology: S20 over t of pool monthly means for each month
     # Cache in workdir (writable) not OUT (may be read-only)
-    workdir = Path("/home/vumna/projects/myspace/competitions/climx")
+    workdir = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     mclim_path = workdir / f"mclim_{STEM}.npy"
     if mclim_path.exists():
         print(f"Loading cached monthly climatology from {mclim_path}", flush=True)

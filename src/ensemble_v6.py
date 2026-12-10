@@ -8,6 +8,7 @@ This reduces the Monte Carlo 1/K variance cap compliantly (unweighted mean of
 M realizations of the same emulator, per competition rules).
 """
 from __future__ import annotations
+import os
 
 import json
 import sys
@@ -543,7 +544,7 @@ def run_ensemble_v6(target: str, n_members: int, K: int, stride: int, nw: int, s
     # Load or compute fqdm fit (from fqdm.py, needed for daily field mapping)
     fqdm_fit_path = WORK / "derived" / f"fqdm_{tag}.npz"
     if not fqdm_fit_path.exists():
-        fqdm_fit_path = Path("/DATA1/vumna/climx/derived") / f"fqdm_{tag}.npz"
+        fqdm_fit_path = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived") / f"fqdm_{tag}.npz"
     if not fqdm_fit_path.exists():
         from fqdm import fit as fqdm_fit
         fqdm_fit_path = fqdm_fit(target, nw)

@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src")
 import analog as A
 import bracket as B
 import gslfloor as GF
@@ -33,16 +33,16 @@ from common import INDEX_COLS
 from index_lib import PREPEND_DAYS
 import scoring as S
 
-OUT = Path("/DATA1/vumna/climx/derived/hband_taxis")
+OUT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/hband_taxis")
 HOLDOUTS = ["ssp126", "ssp370"]
 K0 = 45  # LOSO-validated K (plan; graded K30->K45)
 KB = 22
 KMIN = 46
 MCAP = 68  # K_t <= 136
 Q = 0.05  # W1 floor, plan:259/276
-W1 = Path("/DATA1/vumna/climx/derived/gslfloor/pred_ssp245_gslfloor_k45.npy")
+W1 = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/gslfloor/pred_ssp245_gslfloor_k45.npy")
 import os
-R1 = Path(os.environ.get("PRSRC_FILE", "/home/vumna/projects/myspace/competitions/climx/submissions/climx_taxis_gslfloor_k45.parquet"))
+R1 = Path(os.environ.get("PRSRC_FILE", os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/submissions/climx_taxis_gslfloor_k45.parquet"))
 PR = ["Rx5day", "CDD", "CWD", "R95p", "R10mm", "SDII"]
 G = INDEX_COLS.index("GSL")
 LAST_HIST = 2014

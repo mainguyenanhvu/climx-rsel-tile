@@ -5,12 +5,13 @@ Verifies: LTI step response estimation runs, predictions have correct shape,
 blend weight learning runs, scores are finite.
 """
 from __future__ import annotations
+import os
 
 import sys
 import numpy as np
 
 # Add src to path
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src")
 
 from per_cell_lti import (
     load_lib, build_training_forcing_response, estimate_lti_step_response,

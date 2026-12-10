@@ -4,6 +4,7 @@ Smoke test for daily level correction: run on 2 years (2050, 2100) with 2 member
 This tests the correction logic without the full dfls_span.py run.
 """
 from __future__ import annotations
+import os
 
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ import pandas as pd
 
 WORK = Path(__file__).resolve().parents[1]
 SRC = WORK / "src"
-DFLS_DIR = Path("/DATA1/vumna/climx/dfls")
+DFLS_DIR = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls")
 OUT_DIR = WORK / "out"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -89,7 +90,7 @@ def test_parquet_write():
     
     # Validate with validate_sub.py
     import subprocess
-    PY = "/home/vumna/anaconda3/envs/climx/bin/python"
+    PY = sys.executable
     result = subprocess.run([PY, str(SRC / "validate_sub.py"), str(out_path)], 
                           capture_output=True, text=True)
     print(result.stdout.strip(), flush=True)

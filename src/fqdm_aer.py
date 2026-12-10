@@ -21,6 +21,7 @@ Usage:
   python fqdm_aer.py smoke x
 """
 from __future__ import annotations
+import os
 
 import json
 import sys
@@ -38,7 +39,7 @@ from analog import SMOOTH, TRAIN_SSPS, analog_predict, load_lib, smoothed_gmt, t
 from common import FULL, PFX, SCEN_FILES, SCEN_YEARS, OfficialIndexer, annual_index_maps, open_daily
 from index_lib import _year_slice
 
-FA = Path("/DATA1/vumna/climx/derived/fqdm_aer")
+FA = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/fqdm_aer")
 SO2 = FA / "so2_s.npz"
 SIGMA_DEG = 15.0
 LAMS = [0.0, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, np.inf]

@@ -8,7 +8,7 @@ Each perm[p, m] is a permutation of 0..44 (seed 20261119), so every month uses e
 Stage A (zero-slot premise):
   lib <nw> [scen ...]   monthly official TXx (max tasmax), TNn (min tasmin), Rx5day (max 5-day pr, windows
                         labelled by their last day, 4 prepended days) per (scen, year) ->
-                        /DATA1/vumna/climx/derived/monthly_ext/<scen>_<year>.npz:
+                        $CLIMX_DATA/derived/monthly_ext/<scen>_<year>.npz:
                           monthly float32 (12, 3, 192, 288) [TXx, TNn, Rx5day] on the native axis
                           dec_alt float32 (3, 192, 288) December on the other axis length
                                   (365-day year cut to 364, 364-day year padded to 365, taxis.fit_axis)
@@ -21,9 +21,10 @@ Stage B:
   smoke                 one ssp245 target year: identity members reproduce the library indices of templates
   test <nw>             ssp245, P=4 (M=180), W1 tas floor q from gslfloor/pick.json, temperature indices by the
                         official code on spliced daily fields, unweighted member mean; precipitation columns from
-                        splitpr K135 (R1) -> /DATA1/vumna/climx/derived/blockrecomb/pred_ssp245_blockrecomb_p4.npy
+                        splitpr K135 (R1) -> $CLIMX_DATA/derived/blockrecomb/pred_ssp245_blockrecomb_p4.npy
 """
 from __future__ import annotations
+import os
 
 import inspect
 import json
@@ -42,8 +43,8 @@ from index_lib import PREPEND_DAYS
 from taxis import FULL_DAYS, LAST_YEAR, analog_table, fit_axis
 import scoring as S
 
-MEXT = Path("/DATA1/vumna/climx/derived/monthly_ext")
-OUT = Path("/DATA1/vumna/climx/derived/blockrecomb")
+MEXT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/monthly_ext")
+OUT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/blockrecomb")
 K = 45
 P = 4
 SEED = 20261119

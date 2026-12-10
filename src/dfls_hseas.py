@@ -511,7 +511,7 @@ def write_parquet(target: str = "ssp245") -> Path:
     if not npy_path.exists():
         raise FileNotFoundError(f"{npy_path} does not exist. Run run_hseas first.")
     arr = np.load(npy_path)
-    out_dir = Path("/home/vumna/projects/myspace/competitions/climx/out")
+    out_dir = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/out")
     out_dir.mkdir(parents=True, exist_ok=True)
     parquet_path = out_dir / NAME
     df = Scoring.to_frame(arr)

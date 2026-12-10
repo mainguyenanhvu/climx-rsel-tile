@@ -22,10 +22,10 @@ from common import INDEX_COLS  # type: ignore
 import scoring as S
 
 # DFLS output directory (read-only for variant .npy files)
-DFLS_OUT = Path(os.environ.get("CLIMX_DFLS_OUT", "/DATA1/vumna/climx/dfls"))
+DFLS_OUT = Path(os.environ.get("CLIMX_DFLS_OUT", os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls"))
 
 # Work directory for writing outputs (weights, submissions)
-WORK_OUT = Path(os.environ.get("CLIMX_WORK_OUT", "/home/vumna/projects/myspace/competitions/climx/out"))
+WORK_OUT = Path(os.environ.get("CLIMX_WORK_OUT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/out"))
 
 # Variant name mapping: stem -> display name
 # We use the stems from the .npy filenames: pred_ssp245_<STEM>.npy

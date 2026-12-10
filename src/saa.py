@@ -10,7 +10,7 @@ import torch
 from sklearn.cluster import KMeans
 
 # Use v6 environment
-ROOT = os.environ.get('CLIMX_ROOT', '/DATA1/vumna/climx/arsen_v5')
+ROOT = os.environ.get('CLIMX_ROOT', os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/arsen_v5')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Import v6 emu for base functionality
@@ -28,7 +28,7 @@ SEAS = [(0, 90), (90, 181), (181, 273), (273, 365)]
 
 # Zone configuration
 N_ZONES = 8
-ZONE_CACHE = '/home/vumna/projects/myspace/competitions/climx/cache/zones_land.npz' if DOMAIN == 'land' else f'{ROOT}/v3/zones_ocean.npz'
+ZONE_CACHE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/cache/zones_land.npz' if DOMAIN == 'land' else f'{ROOT}/v3/zones_ocean.npz'
 
 
 def month_to_day(a):

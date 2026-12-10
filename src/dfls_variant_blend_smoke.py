@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 # Use the row's conda env python
-PYTHON = "/home/vumna/anaconda3/envs/climx/bin/python"
+PYTHON = sys.executable
 SCRIPT = Path(__file__).resolve().parent / "dfls_variant_blend.py"
 
 
@@ -20,7 +20,7 @@ def main():
     # 1. Check all variant files exist (just check existence, don't load)
     print("\n1. Checking variant files exist...", flush=True)
     import os
-    DFLS_OUT = Path(os.environ.get("CLIMX_DFLS_OUT", "/DATA1/vumna/climx/dfls"))
+    DFLS_OUT = Path(os.environ.get("CLIMX_DFLS_OUT", os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls"))
     VARIANT_STEMS = [
         "s20", "m20_pool45_gspan", "s20_member135", "span_pool45",
         "span_pool45_gspan", "s20_snap", "s20_w90", "s20_aer", "s20_s40",

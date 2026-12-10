@@ -5,13 +5,13 @@ import sys
 import numpy as np
 
 # Set environment BEFORE importing pem
-os.environ['CLIMX_ROOT'] = '/DATA1/vumna/climx/arsen_v5'
+os.environ['CLIMX_ROOT'] = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/arsen_v5'
 os.environ['CLIMX_DOMAIN'] = 'land'
 os.environ['CLIMX_DEV'] = 'cpu'  # Use CPU for smoke test
 os.environ['ERF_MODE'] = 'pergas'
 os.environ['PYTHONNOUSERSITE'] = '1'
 
-sys.path.insert(0, '/home/vumna/projects/myspace/competitions/climx/src')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/src')
 
 import pem
 

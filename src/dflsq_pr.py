@@ -34,9 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dflsq as D  # noqa: E402
 from dflsq import P, PRI, KP, SIG, CLIP, _src, _official, _nd, _init, fit_axis, PREPEND_DAYS, smoother, INDEX_COLS, S  # noqa: E402
 
-OUT = Path(os.environ.get("DFLSQPR_OUT", "/DATA1/vumna/climx/dflsq_pr"))
+OUT = Path(os.environ.get("DFLSQPR_OUT", os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dflsq_pr"))
 D.OUT = OUT  # dflsq.plan() writes m_<target>.npy into OUT: keep the parent folder untouched
-PARENT_DIR = Path("/DATA1/vumna/climx/dflsq")
+PARENT_DIR = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dflsq")
 PARENT = PARENT_DIR / "climx_dflsq20_r1.parquet"
 BASIS = "q20pr"
 NAME = "climx_dflsqpr20_r1.parquet"

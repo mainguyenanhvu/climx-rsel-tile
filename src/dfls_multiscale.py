@@ -35,7 +35,7 @@ TEMP = ["tas", "tasmax", "tasmin"]
 PRI = ["Rx5day", "CDD", "CWD", "R95p", "R10mm", "SDII"]
 LAST_YEAR = 2100
 G = INDEX_COLS.index("GSL")
-OUT = Path("/DATA1/vumna/climx/dflsq")  # separate output dir for multi-scale
+OUT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dflsq")  # separate output dir for multi-scale
 
 
 class DailySource:

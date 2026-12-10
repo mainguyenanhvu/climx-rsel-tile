@@ -8,13 +8,13 @@ def main():
     env = os.environ.copy()
     env["PYTHONNOUSERSITE"] = "1"
     # Use the climx conda env python
-    python = "/home/vumna/anaconda3/envs/climx/bin/python"
-    script = "/home/vumna/projects/myspace/competitions/climx/src/dfls_multiscale.py"
+    python = sys.executable
+    script = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src/dfls_multiscale.py"
     
     result = subprocess.run(
         [python, script, "smoke", "2"],
         env=env,
-        cwd="/home/vumna/projects/myspace/competitions/climx",
+        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
         capture_output=True,
         text=True,
         timeout=300  # 5 minutes
@@ -24,7 +24,7 @@ def main():
     print("Return code:", result.returncode)
     
     # Check output file
-    out_path = "/DATA1/vumna/climx/dflsq/climx_dfls_multiscale.parquet"
+    out_path = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dflsq/climx_dfls_multiscale.parquet"
     if os.path.exists(out_path):
         import pandas as pd
         df = pd.read_parquet(out_path)

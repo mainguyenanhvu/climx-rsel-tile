@@ -4,7 +4,7 @@ import os
 import sys
 import numpy as np
 
-sys.path.insert(0, '/home/vumna/projects/myspace/competitions/climx/src')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/src')
 
 import k160_monte_carlo as k160
 

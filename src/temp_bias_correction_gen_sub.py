@@ -1,5 +1,6 @@
 """Generate corrected submission for ssp245 using bias corrections learned from holdouts."""
 from __future__ import annotations
+import os
 
 import json
 from pathlib import Path
@@ -173,7 +174,7 @@ def main():
     sub_df.insert(0, "row_id", np.arange(len(sub_df), dtype=np.int64))
 
     # Save
-    out_path = Path("/home/vumna/projects/myspace/competitions/climx/submissions/climx_temp_bias_correction.parquet")
+    out_path = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/submissions/climx_temp_bias_correction.parquet")
     sub_df.to_parquet(out_path, index=False)
     print(f"Submission saved to {out_path}")
     print(f"Shape: {sub_df.shape}")

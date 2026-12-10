@@ -5,10 +5,10 @@ import pandas as pd
 import numpy as np
 
 def main():
-    base_path = '/DATA1/vumna/climx/dfls/climx_dfls_s20_pool45_gspan_r1.parquet'
-    snap_path = '/DATA1/vumna/climx/dfls/climx_dfls20snap_r1.parquet'
-    dfls20_path = '/DATA1/vumna/climx/dfls/climx_dfls20_r1.parquet'
-    out_dir = '/home/vumna/projects/myspace/competitions/climx/out'
+    base_path = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/dfls/climx_dfls_s20_pool45_gspan_r1.parquet'
+    snap_path = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/dfls/climx_dfls20snap_r1.parquet'
+    dfls20_path = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/dfls/climx_dfls20_r1.parquet'
+    out_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/out'
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, 'climx_best_arm_composite.parquet')
 

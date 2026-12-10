@@ -52,11 +52,11 @@ from index_lib import PREPEND_DAYS
 from taxis import FULL_DAYS, LAST_YEAR, analog_table, fit_axis
 import scoring as S
 
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/.cx/bt/20261126/a00121")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tsmooth_lib import smoother  # noqa: E402
 
-OUT = Path(os.environ.get("DFLSQ_OUT", "/DATA1/vumna/climx/dflsq"))
-DER = Path("/DATA1/vumna/climx/derived")
+OUT = Path(os.environ.get("DFLSQ_OUT", os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dflsq"))
+DER = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived")
 KT, KP, SIG, CLIP = 45, 135, 20.0, (0.5, 2.0)
 QFLOOR = float(json.loads((DER / "gslfloor" / "pick.json").read_text())["q_build"])
 TEMP = ["TXx", "TNn", "SU", "TR", "FD", "ID", "WSDI", "CSDI"]

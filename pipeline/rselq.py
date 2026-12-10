@@ -32,7 +32,7 @@ from __future__ import annotations
 import os
 
 os.environ.setdefault("NUMPY_MADVISE_HUGEPAGE", "0")
-os.environ.setdefault("TMPDIR", "/DATA1/vumna/climx/tmp")
+os.environ.setdefault("TMPDIR", os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/tmp")
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "4")
 
@@ -61,7 +61,7 @@ ROOT = R.ROOT
 SRC = R.SRC
 STEM = "rselq20_pool45_gspan" + os.environ.get("RSEL_TAG", "")
 PARENT = "qm20_pool45_gspan"  # graded DFLSQ-M 59464075
-PARENT_DIR = Path("/DATA1/vumna/climx/dflsqm_a00211")  # its preds and its qd/qs arrays
+PARENT_DIR = Path(os.environ.get("CLIMX_PARENT_DIR") or os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dflsqm_a00211")  # its preds and its qd/qs arrays
 RSEL_DIR = ROOT / ".cx/bt/20261206/a06131/scratch"  # RSEL-FIX preds (read-out only)
 K = 45
 

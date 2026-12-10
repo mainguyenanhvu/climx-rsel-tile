@@ -12,9 +12,9 @@ TEMP_IDX = ["TXx", "TNn", "SU", "TR", "FD", "ID", "WSDI", "CSDI", "GSL"]
 PR_IDX = ["Rx5day", "CDD", "CWD", "R95p", "R10mm", "SDII"]
 ALL_IDX = ["row_id"] + TEMP_IDX + PR_IDX
 
-DFLS20_PATH = "/DATA1/vumna/climx/dfls/climx_dfls20_r1.parquet"
-SPLITPR_PATH = "/home/vumna/projects/myspace/competitions/climx/out/splitpr_regional/pred_ssp245_splitpr_regional_k135.npy"
-OUT_DIR = "/home/vumna/projects/myspace/competitions/climx/out"
+DFLS20_PATH = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls/climx_dfls20_r1.parquet"
+SPLITPR_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/out/splitpr_regional/pred_ssp245_splitpr_regional_k135.npy"
+OUT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/out"
 OUT_PATH = os.path.join(OUT_DIR, "climx_dfls20_splitpr_regional.parquet")
 
 def to_frame(arr: np.ndarray) -> pd.DataFrame:

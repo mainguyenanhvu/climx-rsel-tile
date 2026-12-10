@@ -40,7 +40,7 @@ from pathlib import Path  # noqa: E402
 import numpy as np  # noqa: E402
 import xarray as xr  # noqa: E402
 
-ROOT = Path("/home/vumna/projects/myspace/competitions/climx")
+ROOT = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 import dfls_span as D  # noqa: E402

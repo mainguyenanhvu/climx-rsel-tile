@@ -7,7 +7,7 @@ bracket the target's forced GMT g(t); scenario A years are repeated cA times and
 official indices over that multiset (repeats allowed, topic 748292; forcing-dependent draw probabilities,
 topic 757634). Years whose g(t) lies more than DELTA outside every pool window fall back to C1 (GMT K=45).
 
-  python bt_bracket.py eval <holdout> [<holdout>...]   -> /DATA1/vumna/climx/derived/bracket/diag.json
+  python bt_bracket.py eval <holdout> [<holdout>...]   -> $CLIMX_DATA/derived/bracket/diag.json
   python bt_bracket.py pick                             -> prints the h with the best 2-holdout mean
   python bt_bracket.py predict <h>                      -> pred_ssp245_bracket_h<h>.npy (+ .json)
 """
@@ -15,12 +15,12 @@ import json, os, sys, time
 from multiprocessing.pool import ThreadPool
 from pathlib import Path
 import numpy as np, pandas as pd
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src")
 from common import LIB, SCEN_YEARS, INDEX_COLS
 import analog as A
 import scoring as S
 
-OUT = Path("/DATA1/vumna/climx/derived/bracket"); OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/bracket"); OUT.mkdir(parents=True, exist_ok=True)
 HS = (7, 10, 15, 20); K_FB = 45; DELTA = 0.1; EPS = 0.1; R = 20
 T8 = ["TXx", "TNn", "SU", "TR", "FD", "ID", "WSDI", "GSL"]
 T0 = time.time()

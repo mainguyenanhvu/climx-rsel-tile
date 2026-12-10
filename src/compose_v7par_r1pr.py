@@ -3,9 +3,9 @@ import sys
 import pandas as pd
 
 def main():
-    v7_path = '/DATA1/vumna/climx/upstream_s9/submission_v7_up.parquet'
-    r1_path = '/home/vumna/projects/myspace/competitions/climx/submissions/climx_gslfloor_splitpr_k135.parquet'
-    out_dir = '/home/vumna/projects/myspace/competitions/climx/out'
+    v7_path = os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + '/upstream_s9/submission_v7_up.parquet'
+    r1_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/submissions/climx_gslfloor_splitpr_k135.parquet'
+    out_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/out'
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, 'climx_v7par_r1pr.parquet')
 

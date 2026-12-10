@@ -7,7 +7,7 @@ os.environ["DFLS_ANCHOR"] = "pool"
 os.environ.setdefault("DFLS_GMT", "span")
 
 import sys
-sys.path.insert(0, "/home/vumna/projects/myspace/competitions/climx/src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/src")
 
 import numpy as np
 import multiprocessing as mp

@@ -35,8 +35,8 @@ import scoring as S  # noqa: E402
 
 OUT = ROOT / "out"
 WORK = OUT / "dfls_pattern"
-CACHE = Path("/DATA1/vumna/climx/arsen_v5/cache")
-PARENT = Path("/DATA1/vumna/climx/dfls")
+CACHE = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/arsen_v5/cache")
+PARENT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls")
 STEM = "pattern_m20_pool45_gspan"
 NAME = f"climx_dfls_{STEM}_r1.parquet"
 TVARS = ["tas", "tasmax", "tasmin"]

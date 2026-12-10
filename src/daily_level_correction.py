@@ -22,11 +22,11 @@ import numpy as np
 import pandas as pd
 
 # Use the climx conda env python
-PY = "/home/vumna/anaconda3/envs/climx/bin/python"
+PY = sys.executable
 
 WORK = Path(__file__).resolve().parents[1]
 SRC = WORK / "src"
-DFLS_DIR = Path("/DATA1/vumna/climx/dfls")
+DFLS_DIR = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/dfls")
 OUT_DIR = WORK / "out"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

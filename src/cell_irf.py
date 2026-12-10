@@ -13,6 +13,7 @@ inside the training pool (fold GMT from the emulator refit on the remaining trai
 Usage: python cell_irf.py premise <ssp126|ssp370>
 """
 from __future__ import annotations
+import os
 
 import json
 import sys
@@ -25,7 +26,7 @@ import gmt_model as G
 from analog import TRAIN_SSPS, gmt_series, load_lib, smoothed_gmt, target_gmt
 from fqdm_aer import _bias_rmse
 
-OUT = Path("/DATA1/vumna/climx/derived/cell_irf")
+OUT = Path(os.environ.get("CLIMX_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")) + "/derived/cell_irf")
 LAMS = [0.1, 1.0, 10.0, 100.0, np.inf]
 NLAT, NLON = F.NLAT, F.NLON
 

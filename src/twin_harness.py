@@ -4,7 +4,7 @@ pool, as SSP2-4.5 is) rank graded pairs better than the 2-holdout rule (full SSP
 Calibration pairs are the graded pairs whose holdout arrays exist on disk (index-library truth, 365-day axis).
 Stride-5 arrays cover the years 2015, 2020, ..., 2095 and 2100; pairs are compared on their common years.
 
-Usage: python twin_harness.py calib   -> /DATA1/vumna/climx/derived/twin/calib.json
+Usage: python twin_harness.py calib   -> $CLIMX_DATA/derived/twin/calib.json
 """
 from __future__ import annotations
 
