@@ -1,0 +1,6 @@
+external/
+__pycache__/
+*.pyc
+*.npy
+*.parquet
+*.nc
