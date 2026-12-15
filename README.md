@@ -4,6 +4,8 @@ Record file: `climx_rselq20t12x4_pool45_gspan_r1.parquet`, host grade 0.10210 (K
 2026-12-10). Licence: MIT (`LICENSE`). The 15 climate indices are computed from emulated daily fields with the
 official index code of https://github.com/IPL-UV/ClimX (commit 142de09, MIT), as rules section 48 requires.
 
+TILE-AER-IC15 (Kaggle submission 59834819, host grade 0.10282) is reproduced by stages 6 (TILE-AER) and 7 (IC15 compose) of `reproduce.sh`.
+
 ## Method in one paragraph
 
 For each target year the emulator selects 45 template years from the training scenarios whose regional land
@@ -25,12 +27,14 @@ No path outside the repository and `<data_root>` is read. Stages, from the chall
 
 | Stage | Module | Output |
 |---|---|---|
-| 0a-0e | `thresholds.py`, `forcing_summary.py`, `index_lib.py`, `taxis.py`, `gslfloor.py` | percentile thresholds, forcing summaries, index library, GSL floor quantile |
+| 0a-0f | `thresholds.py`, `forcing_summary.py`, `index_lib.py`, `taxis.py`, `gslfloor.py`, `splitpr.py` | percentile thresholds, forcing summaries, index library, GSL floor quantile, holdout precipitation reference |
 | 1 | `dfls.py` | DFLS s20 annual shift (precipitation columns) |
 | 2 | `dfls_span.py` | annual shift on the span GMT trajectory |
 | 3 | `dfls_month.py` | DFLS-M monthly level |
 | 4 | `pipeline/dflsqm.py` | DFLSQ-M per-cell monthly quantile map |
 | 5 | `pipeline/job_script.py` | RSEL-TILE submission file |
+| 6 | `src/tileaer_job.py` (`RSEL_AER=1`) | TILE-AER: per-tile aerosol term in the template distance |
+| 7 | `src/compose_ic15.py` | TILE-AER-IC15 submission file |
 
 Each stage writes `<data_root>/.done/<stage>`; a re-run resumes at the first unfinished stage. Inference and
 training share one pipeline (the method has no gradient-trained weights); `WEIGHTS_MANIFEST.tsv` lists the derived
