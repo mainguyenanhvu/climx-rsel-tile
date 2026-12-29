@@ -4,7 +4,10 @@ Record file: `climx_rselq20t12x4_pool45_gspan_r1.parquet`, host grade 0.10210 (K
 2026-12-10). Licence: MIT (`LICENSE`). The 15 climate indices are computed from emulated daily fields with the
 official index code of https://github.com/IPL-UV/ClimX (commit 142de09, MIT), as rules section 48 requires.
 
-TILE-AER-IC15 (Kaggle submission 59834819, host grade 0.10282) is reproduced by stages 6 (TILE-AER) and 7 (IC15 compose) of `reproduce.sh`.
+TILE-AER-IC15 (Kaggle submission 59834819, host grade 0.10282) is built by stages 6 (TILE-AER) and 7 (IC15 compose) of `reproduce.sh`.
+
+Status of the reproduction (2026-12-29): the stages were run one by one during development; a full run of `reproduce.sh` from a
+clean clone has not been completed. `src/` also holds earlier experiments that the two files above do not use.
 
 ## Method in one paragraph
 
